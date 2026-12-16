@@ -1,0 +1,22 @@
+name: Feature Request
+description: Suggest an improvement, hotkey workflow, or Z-order hierarchy idea for StackPin
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What workflow problem would this solve, and how should it behave?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Z-order hierarchy & occlusion
+        - Click pass-through / Ghost / PiP
+        - Auto-pin rules & Workspace profiles
+        - Shortcuts & Quick Hierarchy HUD
+        - Theme / Accessibility / macOS compatibility

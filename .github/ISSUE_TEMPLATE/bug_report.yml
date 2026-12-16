@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a crash, portal rendering glitch, focus/click handoff issue, or macOS compatibility bug in StackPin
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: StackPin Version
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: macOS Version & Architecture
+      options:
+        - macOS 26+ (Apple Silicon arm64)
+        - macOS 14–15 (Apple Silicon arm64)
+        - macOS 14–15 (Intel x86_64)
+        - macOS 12.3–13 (Apple Silicon or Intel)
+    validations:
+      required: true
+  - type: input
+    id: permissions
+    attributes:
+      label: Permissions & Theme
+      placeholder: "e.g. Screen Recording: On, Accessibility: On, Liquid Glass / Classic"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior. Never paste personal license keys.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Pin window #1 (e.g. Terminal) and #2 (e.g. Safari)
+        2. Switch focus to ...
+        3. Observe ...

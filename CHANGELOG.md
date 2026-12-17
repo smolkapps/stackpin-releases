@@ -5,6 +5,19 @@ All notable changes to StackPin releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- **Dormant Zero-Wakeup Idle Mode:** Detaches all `NSWorkspace`, `AXObserver`, `CGEventTap`, `SCStream`, and SwiftUI `NSHostingView` / `AttributeGraph` graphs when no windows are pinned (`9.49 MB` dormant physical footprint, `2.93 MB` heap, `0.0%` CPU and `51.7x` fewer Mach IPCs across app switches).
+- **3-Tier `ScreenCaptureKit` Capture Lifecycle:** Transitions seamlessly between native 60–120 Hz interactive rendering, 1 FPS zero-wakeup Warm Standby while typing in a focused pinned window (`<16 ms` instant blur restore), and `0 MB` VRAM Deep Suspend when minimized, hidden (`⌘H`), in fullscreen, off-Space, or occluded for `>5 s`.
+- **Zero-Copy `IOSurface` Previews & Pure-AppKit Lazy Hover Toolbar:** Binds live GPU `IOSurface` textures directly to Popover and HUD preview layers without `CIContext` readbacks, and builds a pure-AppKit hover toolbar lazily on first hover with compact `<276 pt` layout, `#rank` drag handle, right/middle click and PiP coordinate remapping, and native `NSEvent.cgEvent` scroll forwarding.
+- **Modal-Safe Levels & Disjoint Cutout Masking:** Uses modal-safe window levels (`7..3`, strictly below macOS modal panels and alerts) with unlimited-tier relative Z-ordering and pairwise-disjoint `DisjointRectDecomposer` strip cutouts so overlapping active windows and attached Save/Open sheets never invert or get buried.
+- **Native Launch at Login & Full HUD Keyboard Control:** Wired `SMAppService.mainApp` Launch at Login, drag-and-drop tier reordering, full HUD keyboard shortcuts (`↑/↓`, `⌥↑/⌥↓`, `⏎`, `⌘G`, `⌘M`, `⌫`, `Esc`), and reserved system shortcut protection.
+
+### Changed
+- **48% Smaller Notarized Universal DMG (`1.5 MB`):** Stripped dead symbols (`6.4 MB -> 2.8 MB` Universal `arm64 + x86_64` Mach-O), optimized icon and installer assets, and switched to ULMO LZMA compression (`StackPin-1.2.0-Universal.dmg`: `1,589,470` bytes, `SHA-256: 7245ca0df7668542a66797d7e188e5ec7ff537849f070bcf28dc663873a631c4`).
+- **Reliability & Lifecycle Hardening:** Fixed single-Space (`allSpaces == false`) off-Space visibility preservation, isolated active-device license revocation alerts, eliminated UI hosting memory retention when closing Popover/HUD/Settings, and hardened destroyed-window pruning.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

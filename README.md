@@ -29,13 +29,13 @@ Keep reference windows like Terminal, Safari, notes, or companion utilities rank
 brew install --cask smolkapps/tap/stackpin
 ```
 
-### Direct Downloads (`v1.1.0`)
+### Direct Downloads (`v1.2.0`)
 
 Grab signed binaries from the [Releases](https://github.com/smolkapps/stackpin-releases/releases) page or [smolkapps.com/stackpin](https://smolkapps.com/stackpin/):
 
 | Platform | Artifact | Size | Notes |
 | --- | --- | --- | --- |
-| **macOS 12.3+** (Apple Silicon `arm64` & Intel `x86_64`) | `StackPin-1.1.0-Universal.dmg` | `3,033,733` bytes (`2.9 MB`) | Self-contained Universal binary (no extra runtime downloads); Apple Developer ID signed & double-notarized |
+| **macOS 12.3+** (Apple Silicon `arm64` & Intel `x86_64`) | `StackPin-1.2.0-Universal.dmg` | `1,589,470` bytes (`1.5 MB`) | Self-contained Universal binary (no extra runtime downloads); Apple Developer ID signed & double-notarized (`SHA-256: 7245ca0df7668542a66797d7e188e5ec7ff537849f070bcf28dc663873a631c4`) |
 
 ### Verify Checksums
 
@@ -45,11 +45,11 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ### macOS Gatekeeper Verification
 
-Official `StackPin-1.1.0-Universal.dmg` and `StackPin.app` releases are signed with our Apple Developer ID certificate (`4R42A425CK`) with Hardened Runtime, notarized by Apple, and stapled, so Gatekeeper opens them directly:
+Official `StackPin-1.2.0-Universal.dmg` and `StackPin.app` releases are signed with our Apple Developer ID certificate (`4R42A425CK`) with Hardened Runtime, notarized by Apple, and stapled, so Gatekeeper opens them directly:
 
 ```bash
-spctl -a -vvv -t open --context context:primary-signature StackPin-1.1.0-Universal.dmg
-xcrun stapler validate StackPin-1.1.0-Universal.dmg
+spctl -a -vvv -t open --context context:primary-signature StackPin-1.2.0-Universal.dmg
+xcrun stapler validate StackPin-1.2.0-Universal.dmg
 ```
 
 ## Permissions

@@ -5,6 +5,17 @@ All notable changes to StackPin releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-26
+
+### Added
+- **51 Native Interface Languages:** Full built-in localization across 51 locales (all 50 Apple catalog languages plus Burmese, including right-to-left Arabic, Hebrew, and Urdu), selectable in **Settings → General → Interface Language** or matching macOS system language.
+- **Keep Active (UI + Command Line):** Keep background apps, browser tabs, or cloud VM windows awake without disabling macOS sleep globally via `Ctrl+Option+K`, Settings, or `/Applications/StackPin.app/Contents/MacOS/StackPin keep-active start|status|stop|pause|resume|pulse|windows` with Brief Focus Pulse and Background Direct modes, idle gates (`--min-idle` up to 30 min), and automatic time limits (`--ttl`, default 8 h, up to 7 d).
+- **Labeled Hover Toolbar & Non-Alert Overlay Roles:** Added clear labels to the pinned portal hover toolbar (`PiP`, `Fade`, `Ghost`, `Active`, `Unpin`, `More`) with responsive breakpoints, and assigned non-alert Accessibility subroles (`AXFloatingWindow` / `AXUnknown`) to overlay windows so screen readers and UI automation don't treat portals as system alerts.
+- **51-Locale Storefront:** Expanded `smolkapps.com/stackpin/` to 51 localized editions with matching localized `llms.txt` documentation and refreshed v1.5.0 screenshots.
+
+### Changed
+- **Universal Release Artifact (`2.3 MB`):** `StackPin-1.5.0-Universal.dmg` (`2,365,656` bytes, `arm64` + `x86_64`, macOS 12.3+, Apple Developer ID signed & double-notarized, `SHA-256: fc9c77da93142fdc6f41bb83250acdc35c01d208e756d553df8742472763144c`).
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
